@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty homomorphism set gives the zero polynomial. At n=0 the empty product contributes 1.",
+      "clause": "labeling-sum",
+      "conclusion": "The expression is precisely the defining labeling sum of §1. Reindexing the labelings under any permutation shows symmetry, and each term has degree n.",
+      "definitions": "SimpleGraph (Fin n) is symmetric and irreflexive. The polynomial ring has one variable per target vertex and rational coefficients. The product has one factor per source vertex.",
+      "dependencies": "Mathlib SimpleGraph.Hom, finite sums and MvPolynomial.X.",
+      "hypotheses": "The §4.2 table counts simple graphs. In the frozen context each label is distinct and Fintype.card (Fin n) equals n.",
+      "nonvacuity": "The identity is a homomorphism when G=H, and labelings exist for each finite target.",
+      "quantifiers": "At each order n, H and G both have n vertices. The sums range over every adjacency-preserving map from G to H and every bijective labeling of H.",
+      "scope_and_credit": "Lin and Pierson arXiv:2511.08665v1 §1 pp. 1–2, using the H-CSF definition introduced by Eagles, Foley, Huang, Karangozishvili and Yu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length n partition has no padding. The degree zero partition has the empty vector.",
+      "clause": "partition-coordinates",
+      "conclusion": "The coefficients are coordinates in the basis whose monomials occur once. The ordered distinct-index display on p. 1 may repeat equal exponents. The resulting nonzero diagonal rescaling preserves rational span.",
+      "definitions": "Lean pads the positive parts with n minus length(p) zeros and selects an ordering. A permutation of exponents gives the same coefficient by symmetry.",
+      "dependencies": "Mathlib Nat.Partition and Finsupp.equivFunOnFinite. The pinned upstream coefficient theorem also verifies the positive diagonal scale.",
+      "hypotheses": "Every partition of degree n has length at most n. Restriction to n variables therefore has all degree-n monomial coordinates.",
+      "nonvacuity": "Each partition gives one nonempty monomial orbit and hence one independent coordinate.",
+      "quantifiers": "One coordinate for each partition p of n, using the same representative exponent vector in every row.",
+      "scope_and_credit": "Lin and Pierson §1 pp. 1–2. In the ordinary basis the scale on homomorphism counts is (n−length(p))! times the product of factorials of repeated-part multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the unique source and target give a nonzero one-coordinate row. There is no graph-family or eventual-order assumption on this predicate.",
+      "clause": "rational-span",
+      "conclusion": "Top span is equivalent to the existence of source graphs Gλ indexed by partitions whose functions span, since the coordinate space has dimension equal to the number of partitions.",
+      "definitions": "Submodule.span over ℚ on the image of the coefficient row map represents the span of the entire family.",
+      "dependencies": "Mathlib Submodule.span and functions from Nat.Partition to ℚ.",
+      "hypotheses": "All source graphs have the same order as the target, and relabeling a source reindexes its homomorphisms.",
+      "nonvacuity": "Every n has an edgeless source. A complete target can give ordinary chromatic symmetric functions up to a nonzero scalar in this degree.",
+      "quantifiers": "H is held fixed within the span. G ranges over every simple graph on Fin n.",
+      "scope_and_credit": "Lin and Pierson §4.2, p. 31, Question 4.2.10. The per-target structural characterization asked in Question 4.2.9 is a separate statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edgeless graph gives a class even at n=0. The finite table for n=2 through 6 uses denominators 2, 4, 11, 34, 156.",
+      "clause": "uniform-isomorphism-classes",
+      "conclusion": "The quotient cardinalities implement one vote per isomorphism class. Real division gives the count ratio.",
+      "definitions": "The quotient relation is nonempty graph isomorphism. The numerator is the cardinality of a subtype of the quotient and the denominator is the cardinality of the quotient.",
+      "dependencies": "Mathlib SimpleGraph.Iso, Quotient and Nat.card. Fixed upstream ClassSpans is an isomorphism-invariant quotient lift and agrees on every representative.",
+      "hypotheses": "Every n-vertex simple graph admits a Fin n labeling. The property is invariant under target isomorphism by composition on homomorphisms and relabelings.",
+      "nonvacuity": "The finite quotient is nonempty at every n, so every denominator is positive.",
+      "quantifiers": "At each order both counts range over target graph isomorphism classes. A class enters the numerator when it has a spanning representative.",
+      "scope_and_credit": "Lin and Pierson define the measure by isomorphism classes in Question 4.2.10 and give the small-order table on p. 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The table ends at n=6. The formal proposition covers the entire sequence asymptotically.",
+      "clause": "asymptotic-limit",
+      "conclusion": "The proposition is the predicted limit in the paragraph following the table on p. 31.",
+      "definitions": "Filter.Tendsto atTop (𝓝 1) is convergence of the real-valued count ratio to one.",
+      "dependencies": "Mathlib Filter and topology for ℝ. The independent solution identifies the entire frozen sequence with the fixed upstream sequence before applying its limit theorem.",
+      "hypotheses": "The source uses positive orders and the Lean sequence includes zero. The finite initial extension preserves the limit.",
+      "nonvacuity": "All large n contribute to the limit and the ratio is defined at every order.",
+      "quantifiers": "The limit is along all natural orders tending to infinity.",
+      "scope_and_credit": "The 2025 conjectured limit is due to Shao Yuan Lin and Laura Pierson. The written proof was posted by loning on December 1, 2026, in trureturing #36994. The upstream Lean theorem proves the registered limit, and separate theorems give one-sided rate bounds. A matching lower bound and leading term remain undetermined in the checked sources.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "afd1dafa25050cb881f0dd9050ab099d815bf54f01e257a2d6481b8743164624",
+  "repository": "lean4human/L4H-20261208-045108-CA3C-LinPiersonHChromaticSpanningProportion",
+  "reviewer_operation": "site-review-ndCQmeDfymD2AnVguPOSPsHGzEWo3DJdJbBSR4xk9c4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and actual Target.lean at the management review source commit agree with Shao Yuan Lin and Laura Pierson, arXiv:2511.08665v1, pp. 1–2 and 31. Question 4.2.10 counts isomorphism classes of same-order simple targets for which same-order sources span. Its table uses the class counts of simple graphs and the following paragraph explicitly predicts the limit one. The bilingual registration states that limit and gives source attribution. The broader wording asks for asymptotic behavior and the paragraph also asks about the rate. The checked later work gives the limit and a one-sided O(n² 2⁻ⁿ) bound on the failure proportion. A matching lower bound or leading term for the failure proportion is not established by the cited results. The fixed original-paper version records finite computations, and later written and Lean proofs have separate credit.",
+  "source_digest": "e4941743676d6900f92b1ef2d63ad34b613ff257759602a58c578112a3e8bed1",
+  "target_id": "proposition"
+}

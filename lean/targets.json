@@ -24,6 +24,30 @@
           "value": "该极限判定同一族函数固定使用一个目标图时，几乎每个目标图同构类是否都足以生成与自身顶点数同次的整个对称函数空间。"
         }
       },
+      "review": {
+        "boundary_cases": "All positive orders occur. The source numerical table covers n=2 through 6. The additional n=0 entry in Lean has no effect on the limit.",
+        "correspondence": {
+          "conclusion": "The fraction of target classes whose coefficient rows span converges to one.",
+          "correspondence": "Using Fin n labels preserves the family of rows and the quotient counts. Symmetry identifies all monomials of a partition and makes one representative coordinate sufficient.",
+          "definitions": "The labeling sum, ordinary monomial coefficients, partition-indexed rational span, and isomorphism-class quotient are defined in the frozen Mathlib file.",
+          "hypotheses": "The positive order n is shared by source and target. Graphs are finite, undirected, with neither loops nor multiple edges.",
+          "reviewer": "site-review-ndCQmeDfymD2AnVguPOSPsHGzEWo3DJdJbBSR4xk9c4",
+          "scope": "The predicted limit of Question 4.2.10. The exact rate of convergence and the uniform structural criterion of Question 4.2.9 are tracked independently.",
+          "source_statement": "arXiv:2511.08665v1, §4.2, p. 31, Question 4.2.10 and the paragraph after its table. §1 pp. 1–2 supplies the definitions."
+        },
+        "dependencies": "The frozen target imports only Mathlib. The solution uses the fixed TrureTuring declaration spanningProportion_tendsto_one via a proof of pointwise equality of the two proportions.",
+        "domains": "All same-order loopless simple graphs, rational coefficient vectors, and the real-valued proportion on natural orders.",
+        "evidence": {
+          "audit_sha256": "577a55717ed049e0b2b684355d66cd53db7b6a83ad62d883397cd5fef7f0a302",
+          "owner_pull_request": 1,
+          "proposal_sha256": "afd1dafa25050cb881f0dd9050ab099d815bf54f01e257a2d6481b8743164624"
+        },
+        "nonvacuity": "The edgeless graph gives a target class at each order, so the denominator is always positive. The full partition space is represented.",
+        "preparer": "site-publication-53d9628e90d16e8fdce2dbe1ccbd813595d133ec",
+        "reviewer": "site-review-ndCQmeDfymD2AnVguPOSPsHGzEWo3DJdJbBSR4xk9c4",
+        "source_sha256": "e4941743676d6900f92b1ef2d63ad34b613ff257759602a58c578112a3e8bed1",
+        "target_digest": "16ba76b3dec74fae79b671883670fb529527a2fbb20290463246a3aa15611a5d"
+      },
       "source": {
         "authors": [
           "Shao Yuan Lin",
@@ -35,7 +59,7 @@
         "revision": "53d9628e90d16e8fdce2dbe1ccbd813595d133ec",
         "sha256": "e4941743676d6900f92b1ef2d63ad34b613ff257759602a58c578112a3e8bed1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16ba76b3dec74fae79b671883670fb529527a2fbb20290463246a3aa15611a5d"
     }
   }
