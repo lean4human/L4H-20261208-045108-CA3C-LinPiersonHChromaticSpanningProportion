@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045108-CA3C-LinPiersonHChromaticSpanningProportion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $p_H(n)$ be the proportion of isomorphism classes of undirected simple graphs $H$ on $n$ vertices for which the family $\\{X_G^H : G\\text{ is a simple graph on }n\\text{ vertices}\\}$ spans the degree-$n$ space $\\Lambda^n_{\\mathbb Q}$ of symmetric functions over $\\mathbb Q$. Does $p_H(n)$ tend to $1$ as $n\\to\\infty$, as Lin and Pierson predict?",
+          "title": "The spanning proportion for H-chromatic symmetric functions (Lin–Pierson, Question 4.2.10)",
+          "value": "The limit determines whether almost every target isomorphism class can generate the entire symmetric-function space of the same degree, even with the target held fixed across the family of source graphs."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $n$，在所有 $n$ 顶点无向简单图 $H$ 的同构类中，令 $p_H(n)$ 为具有以下性质的同构类所占比例。固定 $H$ 后，让 $G$ 遍历所有 $n$ 顶点简单图，所得函数 $X_G^H$ 在 $\\mathbb Q$ 上生成 $n$ 次对称函数空间 $\\Lambda^n_{\\mathbb Q}$。如 Lin 和 Pierson 所推测，$n\\to\\infty$ 时是否有 $p_H(n)\\to1$？",
+          "title": "H-色对称函数的生成比例（Lin–Pierson，问题 4.2.10）",
+          "value": "该极限判定同一族函数固定使用一个目标图时，几乎每个目标图同构类是否都足以生成与自身顶点数同次的整个对称函数空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shao Yuan Lin",
+          "Laura Pierson"
+        ],
+        "locator": "§4.2, Question 4.2.10 and the conjectured limit following the table, p. 31. §1, pp. 1–2, defines the labeling sum.",
+        "path": "README.md",
+        "prior_credit": "Lin and Pierson define the proportion in v1 and give finite computations for orders 2 through 6. The December 1, 2026 written argument posted by the GitHub account loning in trureturing issue #36994 proves the limit and an upper bound on the failure proportion. Its point-determining criterion uses David P. Sumner's deletion theorem. The fixed trureturing revision records the complete Lean proof of the limit and the one-sided bounds. A matching asymptotic for the failure proportion remains undetermined in these sources.",
+        "revision": "53d9628e90d16e8fdce2dbe1ccbd813595d133ec",
+        "sha256": "e4941743676d6900f92b1ef2d63ad34b613ff257759602a58c578112a3e8bed1"
+      },
+      "state": "preparing",
+      "target_digest": "16ba76b3dec74fae79b671883670fb529527a2fbb20290463246a3aa15611a5d"
+    }
+  }
 }
